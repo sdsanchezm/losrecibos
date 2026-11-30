@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "nest build",
+    "seed:departments": "npm run build && node --enable-source-maps dist/departments/seed-departments.js",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",

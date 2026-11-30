@@ -8,6 +8,7 @@ Los Recibos API. NestJS 12 on Express, ESM, Vitest, oxlint.
 - `src/app.module.ts` is the composition root. Feature code lives in `src/<feature>/` and is imported from there.
 - `src/config` is the only place that reads and validates the environment. Everywhere else uses `ConfigService`.
 - `src/database` owns the PostgreSQL pool. It reads that validated environment. Inject `DatabaseService` for queries.
+- `src/departments` is the Colombian department and capital lookup. `npm run seed:departments` loads the table.
 - `src/common/filters/all-exceptions.filter.ts` owns the HTTP error JSON shape.
 
 ## Conventions

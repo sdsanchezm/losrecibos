@@ -33,6 +33,7 @@ Unknown routes and thrown HTTP exceptions use one JSON body: `statusCode`, `mess
 | `npm run lint` | oxlint |
 | `npm run typecheck` | Typecheck `src` and `test` |
 | `npm run build` | Compile to `dist` |
+| `npm run seed:departments` | Create the departments table and load Colombia's departments and capitals |
 
 ## Tests
 
@@ -78,6 +79,12 @@ npm run test:e2e -- test/health.e2e-spec.ts
 
 The test runner sets `NODE_ENV=test`, which skips the PostgreSQL connection check. `vitest.config.ts` and `vitest.config.e2e.ts` supply `PGUSER`, `PGPASSWORD`, and `PGDATABASE`. A running database is not required.
 
+## Departments
+
+`npm run seed:departments` builds the API, creates the `departments` table when it is missing, and upserts the 32 departments plus Bogotá, D.C. Run it again after a data change; codes that are no longer in the seed are removed. PostgreSQL must already be running with the database from `.env`.
+
+`GET /api/v1/departments` lists each department with its capital. `GET /api/v1/departments?q=medellin` looks up a department or a capital. The match ignores case, accents, and punctuation. Bogotá is the capital of both Cundinamarca and Bogotá, D.C., so that query returns both rows. An unknown name returns an empty list.
+
 ## Environment
 
 | Variable | Default | Purpose |
@@ -103,6 +110,7 @@ src/
   app.setup.ts            prefix, versioning, CORS, validation, errors
   config/                 environment validation
   database/               PostgreSQL connection pool
+  departments/            Colombian departments and capitals
   common/filters/         HTTP error body
   health/                 liveness route
 ```
