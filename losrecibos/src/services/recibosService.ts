@@ -1,7 +1,20 @@
 import { formatPaymentFooter } from '@/helpers/reciboPayment'
 import { ESTA_PAGO, type ReciboMonthCard, type ServicioPagoRows } from '@/types/recibo'
 
-const MONTH_HEADERS = ['Enero', 'Febrero', 'Marzo', 'Abril'] as const
+const MONTH_HEADERS = [
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
+] as const;
 
 const SERVICIOS: ServicioPagoRows = [
   { servicio: 'servicio1', estaPago: ESTA_PAGO.pago },
