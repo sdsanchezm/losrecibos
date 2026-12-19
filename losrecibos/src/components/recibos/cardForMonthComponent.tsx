@@ -12,10 +12,14 @@ function paymentClassName(estaPago: EstaPago): string {
 }
 
 export function CardForMonthComponent({ month }: CardForMonthComponentProps) {
+  const year = new Date().getFullYear()
+
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
       <header className="border-b px-4 py-3">
-        <h2 className="text-base font-semibold tracking-tight">{month.header}</h2>
+        <h2 className="text-base font-semibold tracking-tight">
+          {month.header} {year}
+        </h2>
       </header>
 
       <div className="flex-1">
