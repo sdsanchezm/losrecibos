@@ -2,6 +2,7 @@ import { COLUMN_HEADER, ESTA_PAGO, type EstaPago, type ReciboMonthCard } from '@
 
 type CardForMonthComponentProps = {
   month: ReciboMonthCard
+  year: number
 }
 
 function paymentClassName(estaPago: EstaPago): string {
@@ -11,9 +12,7 @@ function paymentClassName(estaPago: EstaPago): string {
     : `${base} bg-secondary text-secondary-foreground`
 }
 
-export function CardForMonthComponent({ month }: CardForMonthComponentProps) {
-  const year = new Date().getFullYear()
-
+export function CardForMonthComponent({ month, year }: CardForMonthComponentProps) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
       <header className="border-b px-4 py-3">

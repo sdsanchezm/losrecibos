@@ -3,6 +3,7 @@ import { getRecibosByMonth } from '@/services/recibosService'
 
 export function RecibosConsolidatePage() {
   const months = getRecibosByMonth()
+  const year = new Date().getFullYear()
 
   return (
     <main className="min-h-svh bg-background px-4 py-8 sm:px-6 lg:px-8">
@@ -18,7 +19,7 @@ export function RecibosConsolidatePage() {
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {months.map((month) => (
-            <CardForMonthComponent key={month.id} month={month} />
+            <CardForMonthComponent key={month.id} month={month} year={year} />
           ))}
         </section>
       </div>
